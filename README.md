@@ -44,9 +44,11 @@ cp mailserver/.env.sample mailserver/.env
 cd mailserver
 mkdir -p docker-data/dms/config/rspamd/override.d
 cp config/postfix-main.cf.sample docker-data/dms/config/postfix-main.cf
-cp config/postfix-relay-domains.cf.sample docker-data/dms/config/postfix-relay-domains.cf
+cp config/postfix-header-checks.cf.sample docker-data/dms/config/postfix-header-checks.cf
+cp config/postfix-sender-access.cf.sample docker-data/dms/config/postfix-sender-access.cf
 cp config/postfix-aliases.cf.sample docker-data/dms/config/postfix-aliases.cf
 cp config/user-patches.sh.sample docker-data/dms/config/user-patches.sh
+cp config/fail2ban-jail.cf.sample docker-data/dms/config/fail2ban-jail.cf
 cp config/rspamd/override.d/milter_headers.conf.sample docker-data/dms/config/rspamd/override.d/milter_headers.conf
 ```
 
@@ -55,6 +57,7 @@ cp config/rspamd/override.d/milter_headers.conf.sample docker-data/dms/config/rs
 > - api/.env
 > - app/src/env.json
 > - mailserver/.env
+> - mailserver/docker-data/dms/config/fail2ban-jail.cf: list every API server's IP in `ignoreip`. Otherwise a few failed SMTP logins from an API server get its IP banned, which blocks both the mail it sends and inbound mail delivered to the API.
 > - create and configure `config.json` (registry credentials for daemon): `cp config.json.sample config.json`
 
 > [!TIP]
@@ -142,6 +145,10 @@ check_pubkey = false; # you want to use this in the beginning
 # Fallback: sign any unrecognized domain with domain.com key (d=domain.com)
 path = "/tmp/docker-mailserver/rspamd/dkim/rsa-2048-mail-domain.com.private.txt";
 selector = "mail";
+
+# Headers covered by the DKIM signature. Includes the List-Unsubscribe headers,
+# which RFC 8058 one-click unsubscribe requires.
+sign_headers = "(o)from:(x)sender:(o)reply-to:(o)subject:(x)date:(x)message-id:(o)to:(o)cc:(x)mime-version:(x)content-type:(x)content-transfer-encoding:resent-to:resent-cc:resent-from:resent-sender:resent-message-id:(x)in-reply-to:(x)references:list-id:list-help:list-owner:(x)list-unsubscribe:(x)list-unsubscribe-post:list-subscribe:list-post:(x)openpgp:(x)autocrypt";
 
 domain {
     domain.com {
@@ -280,7 +287,17 @@ dig TXT mail._domainkey.domain.com +short
 ```bash
 nano .env
 DOMAINS=domain1.com,domain2.com
+EMAIL_AUTH_SERVID=mail.domain.com
+ARC_TRUSTED_SEALERS=google.com,microsoft.com,messagingengine.com,zohomail.com,zohomail.eu,icloud.com,yahoo.com
 ```
+
+`EMAIL_AUTH_SERVID` is the authserv-id each of your mail servers' Rspamd writes in its `Authentication-Results` header (the first word, usually the mail server hostname), comma-separated if you run several. Only these headers are trusted when checking that a reply or send comes from the alias owner. If it's empty, all replies and sends are rejected.
+
+`ARC_TRUSTED_SEALERS` lists the providers (the `d=` of their `ARC-Seal` header) trusted to vouch for forwarded mail that no longer passes DMARC. Leave the variable out to use the built-in default; an empty value trusts no provider.
+
+Rspamd must be the only milter writing `Authentication-Results`. The mailserver compose files set `ENABLE_OPENDKIM`, `ENABLE_OPENDMARC`, `ENABLE_POLICYD_SPF` and `ENABLE_AMAVIS` to `0`; keep them that way.
+
+The API also checks that this header has the shape Rspamd writes: DKIM results first, at most one `dmarc` and one `spf` result, and no backslashes. A header that doesn't is treated as forged, so replies and sends are rejected and forwards are dropped, with `malformed Authentication-Results header from own mail server` in the API log. After upgrading the mailserver image, send a test reply and forward, and check the API log for that message.
 
 #### Restart api:
 ```bash

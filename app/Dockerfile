@@ -1,6 +1,8 @@
 # build stage
-FROM node:22-alpine@sha256:c610fcdfb1d5b4740dd70c284ed3cb16bb857e0f7166196e36a5501df7a3aa32 AS build-stage
+FROM node:26.13.1-alpine3.24@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5 AS build-stage
 WORKDIR /app
+# node >= 26 images no longer bundle yarn; install yarn classic (lockfile v1) explicitly
+RUN npm install -g --ignore-scripts yarn@1.22.22
 COPY package.json yarn.lock ./
 RUN yarn install --frozen-lockfile
 COPY . .
@@ -25,7 +27,7 @@ RUN test -n "$VITE_API_URL" || (echo "ERROR: --build-arg VITE_API_URL is require
 RUN yarn build
 
 # production stage - nginx-unprivileged already runs as a non-root user by design
-FROM nginxinc/nginx-unprivileged:alpine@sha256:aa8c9087d36d93e9d650c5365f883b421e8214aedbad24ade52b844c583358f1 AS production-build
+FROM nginxinc/nginx-unprivileged:1.31.7-alpine3.24@sha256:b5047b9b76845eac124358373c6852377c52e4b05834a47647e955dd91cb8f1e AS production-build
 USER root
 COPY nginx.conf /etc/nginx/nginx.conf
 RUN rm -rf /usr/share/nginx/html/*

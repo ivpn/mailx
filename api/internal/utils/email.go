@@ -25,17 +25,30 @@ func RemoveHeader(text string) string {
 
 // SelectTargets scopes processing to the single To address matching this
 // invocation's envelope recipient (Postfix pipes one copy per recipient), so
-// the same message doesn't get reprocessed for every address in To. Falls
-// back to all of to when deliveredTo is empty or doesn't match any of them.
-func SelectTargets(to []string, deliveredTo string) []string {
+// the same message doesn't get reprocessed for every address in To. When
+// fromEnvelope is set, deliveredTo is the envelope recipient Postfix passed and
+// is the target even if To doesn't list it (Bcc, auto-forwards that keep the
+// original To). Otherwise deliveredTo was guessed from headers such as
+// Delivered-To, which an earlier hop may have written, so it falls back to all
+// of to when deliveredTo is empty or doesn't match any of them. When To is
+// empty (missing or blank header), deliveredTo is the only target there is.
+func SelectTargets(to []string, deliveredTo string, fromEnvelope bool) []string {
 	if deliveredTo == "" {
 		return to
+	}
+
+	if len(to) == 0 {
+		return []string{deliveredTo}
 	}
 
 	for _, addr := range to {
 		if strings.EqualFold(addr, deliveredTo) {
 			return []string{addr}
 		}
+	}
+
+	if fromEnvelope {
+		return []string{deliveredTo}
 	}
 
 	return to
@@ -104,20 +117,9 @@ func RemoveHtmlHeader(html string) string {
 }
 
 func EncryptWithPGPInline(plainText string, recipientKey string) (string, error) {
-	publicKey, err := crypto.NewKeyFromArmored(recipientKey)
+	pgpMessage, err := encryptForRecipient([]byte(plainText), recipientKey)
 	if err != nil {
-		return "", fmt.Errorf("parse public key: %w", err)
-	}
-
-	pgp := crypto.PGP()
-	encHandle, err := pgp.Encryption().Recipient(publicKey).New()
-	if err != nil {
-		return "", fmt.Errorf("create encryption handle: %w", err)
-	}
-
-	pgpMessage, err := encHandle.Encrypt([]byte(plainText))
-	if err != nil {
-		return "", fmt.Errorf("encrypt text: %w", err)
+		return "", err
 	}
 
 	armored, err := pgpMessage.ArmorBytes()
@@ -126,6 +128,37 @@ func EncryptWithPGPInline(plainText string, recipientKey string) (string, error)
 	}
 
 	return string(armored), nil
+}
+
+// EncryptFileWithPGP encrypts an attachment for a PGP/Inline forward. It returns binary
+// OpenPGP data, as mail clients expect in a .pgp attachment.
+func EncryptFileWithPGP(data []byte, recipientKey string) ([]byte, error) {
+	pgpMessage, err := encryptForRecipient(data, recipientKey)
+	if err != nil {
+		return nil, err
+	}
+
+	return pgpMessage.Bytes(), nil
+}
+
+func encryptForRecipient(data []byte, recipientKey string) (*crypto.PGPMessage, error) {
+	publicKey, err := crypto.NewKeyFromArmored(recipientKey)
+	if err != nil {
+		return nil, fmt.Errorf("parse public key: %w", err)
+	}
+
+	pgp := crypto.PGP()
+	encHandle, err := pgp.Encryption().Recipient(publicKey).New()
+	if err != nil {
+		return nil, fmt.Errorf("create encryption handle: %w", err)
+	}
+
+	pgpMessage, err := encHandle.Encrypt(data)
+	if err != nil {
+		return nil, fmt.Errorf("encrypt: %w", err)
+	}
+
+	return pgpMessage, nil
 }
 
 // toHeaderAddr is the address shown in the built message's To: header; it is not

@@ -37,7 +37,7 @@ services:
       net:
 
   db:
-    image: mariadb
+    image: mariadb:13.0.2@sha256:54f493ea0d60b621a5bff84e5b20100f8b86b6efa6b79158e04756c5194a5e4d
     container_name: email-db
     restart: unless-stopped
     healthcheck:
@@ -58,7 +58,7 @@ services:
       net:
   
   redis:
-    image: redis
+    image: redis:8.10.3@sha256:1f88291b4c57bdf249f02eb085a8669889b2d2954e91d4de5118a5da6b78dd53
     container_name: email-redis
     restart: unless-stopped
     volumes:
@@ -67,7 +67,7 @@ services:
       net:
   
   backup:
-    image: offen/docker-volume-backup:v2
+    image: offen/docker-volume-backup:v2.50.1@sha256:06fccb4c6ff79c4d5e4a839ace17c174da82a9327f43594f8a2c6a15f43bc660
     container_name: backup
     restart: unless-stopped
     depends_on:

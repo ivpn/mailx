@@ -1,9 +1,61 @@
+// Preline's hs-* variants. Preline >= 3 ships them only as Tailwind 4 `@custom-variant` CSS
+// (node_modules/@preline/<name>/variants.css) and no longer has a Tailwind 3 plugin, so these are
+// ported by hand from the 5.1.0 variants.css of every @preline package the app imports. Re-check
+// them against those files when upgrading Preline.
+//
+// A state on the element itself is written `.open&`, not `&.open` as in variants.css. Both match
+// the same element when used as a class, but under @apply Tailwind 3 substitutes the whole parent
+// selector for `&`: in `.hs-overlay { & > div { @apply hs-overlay-open:opacity-100 } }` the suffix
+// form yields `.hs-overlay > div.open` (never matches, so modals open invisible) while the prefix
+// form yields `.open.hs-overlay > div`, which is what the Preline 2.x plugin generated.
+const prelineVariants = {
+  // @preline/accordion
+  'hs-accordion-active': [
+    '.hs-accordion.active&',
+    '.hs-accordion.active>&',
+    '.hs-accordion.active>.hs-accordion-toggle &',
+    '.hs-accordion.active>.hs-accordion-heading>.hs-accordion-toggle &',
+    '.hs-accordion.active>.hs-accordion-toggle&',
+    '.hs-accordion.active>.hs-accordion-heading>.hs-accordion-toggle&',
+    '.hs-accordion.active .hs-accordion-force-active&',
+  ],
+  'hs-accordion-selected': ['.hs-accordion .selected&'],
+  'hs-accordion-outside-active': ['.active&'],
+  // @preline/dropdown
+  'hs-dropdown-open': [
+    '.hs-dropdown-menu.open&',
+    '.hs-dropdown.open>&',
+    '.hs-dropdown.open>.hs-dropdown-toggle &',
+    '.hs-dropdown.open>.hs-dropdown-menu>&',
+  ],
+  'hs-dropdown-item-disabled': ['.hs-dropdown.open>.hs-dropdown-menu .disabled&'],
+  'hs-dropdown-item-checked': [
+    ".hs-dropdown.open .hs-dropdown-menu [aria-checked='true'] &",
+    ".hs-dropdown.open .hs-dropdown-menu [aria-checked='true']&",
+  ],
+  // @preline/overlay
+  'hs-overlay-open': ['.open&', '.open &'],
+  'hs-overlay-layout-open': ['.hs-overlay-body-open&', '.hs-overlay-body-open &'],
+  'hs-overlay-minified': ['.minified&', '.minified &', '.hs-overlay-minified &'],
+  'hs-overlay-backdrop-open': ['.hs-overlay-backdrop&', '.hs-overlay-backdrop &'],
+  // @preline/select
+  'hs-selected': ['.selected&', '.selected &'],
+  'hs-select-disabled': ['.disabled&', '.disabled &'],
+  'hs-select-active': ['.active&', '.active &'],
+  'hs-select-opened': ['.opened&'],
+  // @preline/tabs
+  'hs-tab-active': ['[data-hs-tab].active&', '[data-hs-tab].active &'],
+  // @preline/tooltip
+  'hs-tooltip-shown': ['.hs-tooltip-content.show&', '.hs-tooltip.show &'],
+}
+
 /** @type {import('tailwindcss').Config} */
 export default {
   content: [
     "./index.html",
     "./src/**/*.{vue,js,ts,jsx,tsx}",
-    "./node_modules/preline/preline.js",
+    // Classes Preline adds from JS at runtime.
+    "./node_modules/@preline/*/index.js",
   ],
   theme: {
     extend: {
@@ -162,7 +214,9 @@ export default {
     },
   },
   plugins: [
-    require('preline/plugin'),
+    ({ addVariant }) => {
+      for (const [name, selectors] of Object.entries(prelineVariants)) addVariant(name, selectors)
+    },
     require("@tailwindcss/forms")({
       strategy: 'class',
     }),

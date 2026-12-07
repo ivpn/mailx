@@ -22,13 +22,6 @@ import Announcements from './components/Announcements.vue'
 import TrackersReport from './components/TrackersReport.vue'
 import NotFound from './components/NotFound.vue'
 import Landing from './components/Landing.vue'
-import { type IStaticMethods } from 'preline/preline'
-
-declare global {
-    interface Window {
-        HSStaticMethods: IStaticMethods;
-    }
-}
 
 const AppName = import.meta.env.VITE_APP_NAME
 
@@ -183,15 +176,6 @@ router.beforeEach((to, _) => {
     // Redirect logged-in users away from login/signup
     if ((to.path === '/login' || to.path === '/signup') && isLoggedIn()) {
         return { path: '/account' }
-    }
-})
-
-// Reinitialize Preline plugins after route changes
-router.afterEach((failure) => {
-    if (!failure) {
-        setTimeout(() => {
-            window.HSStaticMethods.autoInit();
-        }, 100)
     }
 })
 

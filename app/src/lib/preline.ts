@@ -59,14 +59,14 @@ export const initDropdowns = guard('.hs-dropdown', collections.dropdown, () => d
 export const initOverlays = guard('[data-hs-overlay]', collections.overlay, () => overlay.autoInit())
 export const initSelects = guard('[data-hs-select]', collections.select, () => select.autoInit())
 
-// Tooltips are the one widget that must not be bound up front. Preline builds a Popper instance
-// the moment it binds a tooltip, and Popper registers a passive `scroll` listener per instance
-// that re-measures the page on every scroll event. An alias row carries seven tooltips, so a
-// 100-alias page installed ~700 of them: each scroll frame stalled the main thread while the
-// compositor, which does not wait for it, scrolled on and left rows blank until it caught up.
-// Binding on first hover keeps the behaviour identical - the tooltip opens on the same pointer
-// movement it always did - but only the few tooltips actually pointed at ever build a Popper, and
-// Preline drops their scroll listeners again on the mouseleave that hides them.
+// Tooltips are bound on first hover rather than up front. Preline 2.x built a Popper instance the
+// moment it bound a tooltip, with a passive `scroll` listener per instance that re-measured the
+// page on every scroll event; an alias row carries seven tooltips, so a 100-alias page installed
+// ~700 of them and scrolling left rows blank. Preline 5.x only starts floating-ui's autoUpdate
+// (which also listens to scroll) when a tooltip is shown and stops it on hide, but every bound
+// tooltip still costs a collection entry and its own focus/blur/mouse listeners. Binding on first
+// hover keeps the behaviour identical - the tooltip opens on the same pointer movement it always
+// did - while only the few tooltips actually pointed at are ever bound.
 const boundTooltips = new WeakSet<Element>()
 let tooltipsDelegated = false
 
@@ -79,7 +79,7 @@ const bindTooltip = (event: MouseEvent) => {
 
     // The trigger can be a narrower element than the .hs-tooltip box. Waiting until the pointer is
     // actually on it guarantees the mouseleave that hides the tooltip - and with it the teardown of
-    // Popper's scroll listeners - will follow.
+    // floating-ui's scroll listeners - will follow.
     const toggle = el.querySelector<HTMLElement>('.hs-tooltip-toggle') ?? el
     if (!toggle.contains(target)) return
 

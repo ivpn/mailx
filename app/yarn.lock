@@ -129,6 +129,26 @@
   resolved "https://registry.yarnpkg.com/@exodus/bytes/-/bytes-1.16.0.tgz#954c9d9dd7eec15b966b2e8f2d883c04295b720c"
   integrity sha512-IcpW84uEn3N7ETtNZMlxKhfl6Pec8rUNGOTBtWbK1FKhJxIFAptZyVrvVRVBimAJxJCgc3PxepxkdWWG4DVzfA==
 
+"@floating-ui/core@^1.8.0":
+  version "1.8.0"
+  resolved "https://registry.yarnpkg.com/@floating-ui/core/-/core-1.8.0.tgz#d01c0bbea02e4a57f6fd7d5de6fc2c5c7dca40e1"
+  integrity sha512-0CIZ5itps/8x7BG8dEIhs53BvCUH2PCoogtakwRTut+Arm58sJooJ0AuZhLw2HJYIR5cMLNPBSS728sPho2khQ==
+  dependencies:
+    "@floating-ui/utils" "^0.2.12"
+
+"@floating-ui/dom@^1.6.13":
+  version "1.8.0"
+  resolved "https://registry.yarnpkg.com/@floating-ui/dom/-/dom-1.8.0.tgz#8a20e6facbe2456afdbeb6c8b968a72df689cf63"
+  integrity sha512-yXSrzeHZBTZadLOlfyhCkJHNeLJnHRnRInwdZ40L7ZiaAtrBwoYlsDrX3v5zB1Utk7CLfzcOVnVVWoXEky7Ceg==
+  dependencies:
+    "@floating-ui/core" "^1.8.0"
+    "@floating-ui/utils" "^0.2.12"
+
+"@floating-ui/utils@^0.2.12":
+  version "0.2.12"
+  resolved "https://registry.yarnpkg.com/@floating-ui/utils/-/utils-0.2.12.tgz#afefe785949f16ac4cdd1e695935a321572dd56a"
+  integrity sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww==
+
 "@jridgewell/gen-mapping@^0.3.2":
   version "0.3.5"
   resolved "https://registry.yarnpkg.com/@jridgewell/gen-mapping/-/gen-mapping-0.3.5.tgz#dcce6aff74bdf6dad1a95802b69b04a2fcb1fb36"
@@ -223,45 +243,44 @@
   resolved "https://registry.yarnpkg.com/@oxc-project/types/-/types-0.156.0.tgz#00e35b1ead490d81b4c7fe1dbfe35fc55e89c5e6"
   integrity sha512-1Duyg48TdJNdyhEB8Xn1L36bT9Pv6GUtlKjHxOys8xkaF/rQq3XJE+bAurSK/AgIz5mGFsb77cn9Pb20+WCScw==
 
-"@popperjs/core@^2.11.2":
-  version "2.11.8"
-  resolved "https://registry.yarnpkg.com/@popperjs/core/-/core-2.11.8.tgz#6b79032e760a0899cd4204710beede972a3a185f"
-  integrity sha512-P1st0aksCrn9sGZhp8GMYwBnQsbvAWsZAX44oXNNvLHGqAOcoVxmjZiohstwQ7SqKnbR47akdNi+uleWD8+g6A==
+"@preline/accordion@^5.1.0":
+  version "5.1.0"
+  resolved "https://registry.yarnpkg.com/@preline/accordion/-/accordion-5.1.0.tgz#601b8a3767a754be6189c278f5861b9b93150be7"
+  integrity sha512-4QGVGT1ta74sDMQGbZ3WRvFb2qrJn5uvI9jYc2XWA9Muk6fbVci58ERAuMwvCTjH9ksOKHaiu0u4pqsvU77Ihw==
 
-"@preline/accordion@^3.1.0":
-  version "3.1.0"
-  resolved "https://registry.yarnpkg.com/@preline/accordion/-/accordion-3.1.0.tgz#14609555dd345bc026b8623b140a043c784c757d"
-  integrity sha512-1utT5mdxlzKXmltqlgeq1ESQq38Egs7eksurSSrmd+BabNW2d7xUlXJihZEVKBXLpqV1V9xc4JN+cOWR1TvDew==
+"@preline/dropdown@^5.1.0":
+  version "5.1.0"
+  resolved "https://registry.yarnpkg.com/@preline/dropdown/-/dropdown-5.1.0.tgz#3900066f76f1cad0825ea36949ca9fad0c9b455c"
+  integrity sha512-Qy/2OLB9rBTP+Qt7D1haCIOuswZcCboQwjlwUm1zPwRpWoJUGIwaIw40hAWLcLLRBxsBJwopuf/7yWar7XpciQ==
+  dependencies:
+    "@floating-ui/dom" "^1.6.13"
 
-"@preline/dropdown@^2.1.0":
-  version "2.3.0"
-  resolved "https://registry.yarnpkg.com/@preline/dropdown/-/dropdown-2.3.0.tgz#778c1c6899f0657841b6f170138da5eb9b3d2cee"
-  integrity sha512-tLcQS3Lzhmu7hW3XJVE2hSxe3b7pgtPtbKS3KanBOLTIDXu4XjFt45enolCYnsn64tOEsfhGnix/VNTo4kttyw==
+"@preline/overlay@^5.1.0":
+  version "5.1.0"
+  resolved "https://registry.yarnpkg.com/@preline/overlay/-/overlay-5.1.0.tgz#c4b0baa9318b8a8556dc3e6cd34a741f01c5e2d5"
+  integrity sha512-dXN1xnBQnvlrjiT/eY9uoPHpuzphlND71F0l9wFZ614NXP7f16VABEkEDEdwDD1fNRI3kxYE60HnnCzW6aWOpQ==
 
-"@preline/overlay@^5.0.0":
-  version "5.0.0"
-  resolved "https://registry.yarnpkg.com/@preline/overlay/-/overlay-5.0.0.tgz#08d14d465d7fb7baf2cd7c5750e47b1a4db297da"
-  integrity sha512-TW6IcuUADh2lz93+TWcoliqCxlf4P9IFQaIPFP7fn3uFadYvWYzh9NMj5UrWeImmQ3szc3FM8/07z1Z+mvLYug==
+"@preline/select@^5.1.0":
+  version "5.1.0"
+  resolved "https://registry.yarnpkg.com/@preline/select/-/select-5.1.0.tgz#d0679cbf3fcfe1df3d38cb09a3beca6a7a26cdc2"
+  integrity sha512-2/Rl/+kXh0Ma/a1NFfw8DpaBTyB9vOHv7CHPkH2dDyXqVu+s7hbmucRPDoJYyWWy4f/UHBJV488MbrZo9YKaxw==
 
-"@preline/select@^2.5.2":
-  version "2.5.2"
-  resolved "https://registry.yarnpkg.com/@preline/select/-/select-2.5.2.tgz#107c5af409043ab3169ec7f525fa33fccaf9517b"
-  integrity sha512-NnxpAhVcYynZNG+8ymGOITtPVHVvJsRdT50QM0MOz+eTf2JQlhMYknv8m8CQTSuU0acAeP28v4VUnHG80tMw/Q==
+"@preline/tabs@^5.1.0":
+  version "5.1.0"
+  resolved "https://registry.yarnpkg.com/@preline/tabs/-/tabs-5.1.0.tgz#94adb488419137928283b03defbaa7dcabc7f699"
+  integrity sha512-Pg5oR0KtY1gIX0I74IsJWr0rGLBWN8W/Z5/w4DwIDh4W0Q8blFLXdpNxErMfq/VbeyH1AAk0hnO3jeTJTS9u9A==
 
-"@preline/tabs@^2.5.0":
-  version "2.6.0"
-  resolved "https://registry.yarnpkg.com/@preline/tabs/-/tabs-2.6.0.tgz#7249864c42524652a19475730ffae4c87a243133"
-  integrity sha512-7zL1TAwRHjYyhMAX7HrJ56Xa8wgTnWBXl+5PsGKJsAeHrv09k5DbRKLYvAMbAROXg/ZRz8Z5Dko96/AUhuNecg==
+"@preline/theme-switch@^5.1.0":
+  version "5.1.0"
+  resolved "https://registry.yarnpkg.com/@preline/theme-switch/-/theme-switch-5.1.0.tgz#25158a4872b065e0f1ff631297f53ac9a6ae64b0"
+  integrity sha512-g6WkfBzfY02pqybUo+ZVKIpWigpLKzmTPN41w5w9wKIHi0zfJAAy7i44L+EEsEzA3mylOyXKMVowMiL58mC5sg==
 
-"@preline/theme-switch@^2.4.1":
-  version "2.4.1"
-  resolved "https://registry.yarnpkg.com/@preline/theme-switch/-/theme-switch-2.4.1.tgz#4985ca65e33eec1bd59b4bd854de837ed84307da"
-  integrity sha512-MLdJFiVKFRUUUYnpqyQbxNNhAwmG9kdJY6yst2WTWASU6HXKNKMJDTDJyN2V3A1AU6Koyd6OMHt7DlmEqz1zxQ==
-
-"@preline/tooltip@^2.1.0":
-  version "2.6.0"
-  resolved "https://registry.yarnpkg.com/@preline/tooltip/-/tooltip-2.6.0.tgz#a9d9f8c1d8325a6c1c8726325a9bd9dcefbae0ea"
-  integrity sha512-wlUmzO7Xm+1ay9qCNW17Yxgmc2i2Bc4J6ZxpTh4CCdsxPFFGhJrGJHFDeKyAoAe19nEb3ps9Zi+/vb1ULxYEaA==
+"@preline/tooltip@^5.1.0":
+  version "5.1.0"
+  resolved "https://registry.yarnpkg.com/@preline/tooltip/-/tooltip-5.1.0.tgz#b317b5b96000dde7c2ce3a209d5ca6cc01636654"
+  integrity sha512-lwro9tMnpf7njOxQAmzipUB7RS8TaW/7PhfpNqKhAIpiS53NmFXTMz/RbGtH6+BAchXpfUJCrVAACHnmHgxZLw==
+  dependencies:
+    "@floating-ui/dom" "^1.6.13"
 
 "@rolldown/binding-android-arm-eabi@1.2.19":
   version "1.2.19"
@@ -1734,13 +1753,6 @@ postcss@^8.4.47, postcss@^8.5.28, postcss@^8.5.32:
     nanoid "^3.3.20"
     picocolors "^1.1.1"
     source-map-js "^1.2.2"
-
-preline@^2.1.0:
-  version "2.3.0"
-  resolved "https://registry.yarnpkg.com/preline/-/preline-2.3.0.tgz#dcba3f0ac170208fb9b326651f3e1ea51ee299cf"
-  integrity sha512-mBMF7NTbbhC2wp+1RHbBaHUCXsdM9ObJo64LvDcNRSKLbaC4uszkqBZ/X/paklEQh3+dOUAVBp1zvE5yQf/czw==
-  dependencies:
-    "@popperjs/core" "^2.11.2"
 
 proxy-from-env@^2.1.0:
   version "2.1.0"

@@ -117,7 +117,7 @@
 
         <h2>Browser extension: Where can I download the Mailx browser extension?</h2>
         <p>The Mailx browser extension is available for:</p>
-        <ul class="list-disc pl-6 leading-7">
+        <ul class="list-disc pl-6 leading-7 [&>li]:mb-2">
             <li><a target="_blank" rel="noopener noreferrer" href="https://chromewebstore.google.com/detail/mailx/ogdmgaidomgkpefdgciobijgbobjmkpk">Chrome</a></li>
             <li><a target="_blank" rel="noopener noreferrer" href="https://addons.mozilla.org/en-US/firefox/addon/mailx/">Firefox</a></li>
             <li><a target="_blank" rel="noopener noreferrer" href="https://microsoftedge.microsoft.com/addons/detail/mailx/bpddflmpdckdchojiejdngkgphjgpjai">Edge</a></li>

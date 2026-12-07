@@ -67,7 +67,7 @@ services:
       net:
   
   backup:
-    image: offen/docker-volume-backup:v2.50.2@sha256:c0d241667212b3a50f6820e8c5e195627f8648520dd41cc3304e1b4c8041f95b
+    image: offen/docker-volume-backup:v2.51.0@sha256:9b611d0a0f87add85a05ad7e13110f6d64363da8515da7103fc564a77d079c3f
     container_name: backup
     restart: unless-stopped
     depends_on:

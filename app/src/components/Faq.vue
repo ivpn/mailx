@@ -7,7 +7,7 @@
             </button>
         </p>
         <h1>Mailx FAQ</h1>
-        <p class="text-sm">Last updated: 27 October 2026</p>
+        <p class="text-sm">Last updated: 7 December 2026</p>
 
         <h2>Aliases: How do I add an email alias?</h2>
         <p>Click the 'Aliases' tab on the left side of the page.</p>
@@ -69,6 +69,17 @@
         <p>Click the ellipsis menu button under the 'Actions' column on the right side.  Click the 'Add PGP Key' option.  Paste the public key, and click the 'Add PGP Public Key' button to confirm.</p>
         <p>Toggle the 'Encryption' switch ON or OFF to govern whether forwarded messages are encrypted or not between the Mailx server and your inbox.</p>
 
+        <h2>Recipients: Which PGP keys are supported?</h2>
+        <p>Any OpenPGP public key that can encrypt, including RSA and ECC (Curve25519) keys, and the newer v6 keys (RFC 9580).</p>
+        <p>Post-quantum keys that follow the IETF OpenPGP standard are also supported: ML-KEM-768+X25519 and ML-KEM-1024+X448.  Forwarded messages are then encrypted with these post-quantum algorithms.</p>
+        <p>Limitations:</p>
+        <ul class="list-disc pl-6 leading-7">
+            <li>Post-quantum keys created with GnuPG 2.5 use a different format (LibrePGP) and are not supported.</li>
+            <li>To read messages encrypted to a post-quantum key, your mail app must support post-quantum keys.  Many mail apps don't support them yet.</li>
+            <li>Private, expired and revoked keys, and keys that can only sign, are rejected.</li>
+            <li>Only PGP encryption is available.  Other formats, such as age, are not supported.</li>
+        </ul>
+
         <h2>Recipients: How do I remove a PGP key?</h2>
         <p>Click the 'Recipients' tab on the left side of the page.</p>
         <p>Click the ellipsis menu button under the 'Actions' column on the right side.  Click the 'Delete PGP Key' option.</p>
@@ -101,6 +112,16 @@
         <p>On the 'Blocklist' page, choose an entry, and click the ellipsis menu button under the 'Actions' column on the right side.  Click the 'Delete' option.</p>
         <p>A confirmation box will appear.  Click 'OK' to remove the entry, or click 'Cancel'.</p>
         <p>Emails from this sender will be forwarded again from then on.  Emails that were blocked earlier are not stored and cannot be recovered.</p>
+
+        <hr>
+
+        <h2>Browser extension: Where can I download the Mailx browser extension?</h2>
+        <p>The Mailx browser extension is available for:</p>
+        <ul class="list-disc pl-6 leading-7 [&>li]:mb-2">
+            <li><a target="_blank" rel="noopener noreferrer" href="https://chromewebstore.google.com/detail/mailx/ogdmgaidomgkpefdgciobijgbobjmkpk">Chrome</a></li>
+            <li><a target="_blank" rel="noopener noreferrer" href="https://addons.mozilla.org/en-US/firefox/addon/mailx/">Firefox</a></li>
+            <li><a target="_blank" rel="noopener noreferrer" href="https://microsoftedge.microsoft.com/addons/detail/mailx/bpddflmpdckdchojiejdngkgphjgpjai">Edge</a></li>
+        </ul>
 
         <hr>
 

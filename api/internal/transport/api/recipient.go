@@ -177,7 +177,7 @@ func (h *Handler) UpdateRecipient(c *fiber.Ctx) error {
 		rcp.PGPKey = req.PGPKey
 	}
 
-	rcp.PGPEnabled = req.PGPEnabled
+	rcp.PGPEnabled = req.PGPEnabled && rcp.PGPKey != ""
 	rcp.PGPInline = req.PGPInline
 
 	err = h.Service.UpdateRecipient(c.Context(), rcp)

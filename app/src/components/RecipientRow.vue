@@ -25,7 +25,7 @@
             <div class="hs-tooltip inline-block">
                 <input
                     @change="updateRecipient"
-                    v-bind:checked="recipient.pgp_enabled"
+                    v-bind:checked="recipient.pgp_enabled && !!recipient.pgp_key"
                     v-bind:disabled="!recipient.pgp_key"
                     type="checkbox"
                     class="checkbox-switch mr-4"
@@ -90,7 +90,7 @@
                         <p class="mb-3">Encryption:</p>
                         <input
                             @change="updateRecipient"
-                            v-bind:checked="recipient.pgp_enabled"
+                            v-bind:checked="recipient.pgp_enabled && !!recipient.pgp_key"
                             v-bind:disabled="!recipient.pgp_key"
                             type="checkbox"
                             class="checkbox-switch mr-4"

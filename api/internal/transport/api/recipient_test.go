@@ -126,3 +126,29 @@ func TestUpdateRecipientKeepsKeyWhenHashSent(t *testing.T) {
 		t.Errorf("UpdateRecipient() saved %+v, want stored key kept with encryption off", service.updated)
 	}
 }
+
+func TestUpdateRecipientKeepsEncryptionOffWithoutKey(t *testing.T) {
+	tests := []struct {
+		desc string
+		key  string
+	}{
+		{"empty key", ""},
+		{"hash-like value with no stored key", strings.Repeat("a", 64)},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.desc, func(t *testing.T) {
+			service := &fakeRecipientService{recipient: model.Recipient{UserID: "user-1"}}
+			app := newRecipientTestApp(service)
+
+			status, data := doRuleRequest(t, app, http.MethodPut, "/recipient", recipientUpdateBody(t, tt.key, true))
+
+			if status != 200 {
+				t.Fatalf("UpdateRecipient() = %d %v, want 200", status, data)
+			}
+			if len(service.updated) != 1 || service.updated[0].PGPKey != "" || service.updated[0].PGPEnabled {
+				t.Errorf("UpdateRecipient() saved %+v, want no key with encryption off", service.updated)
+			}
+		})
+	}
+}

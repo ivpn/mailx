@@ -175,7 +175,8 @@ const updateRecipient = async () => {
     const payload = {
         id: recipient.value.id,
         pgp_key: recipient.value.pgp_key,
-        pgp_enabled: recipient.value.pgp_enabled
+        pgp_enabled: recipient.value.pgp_enabled,
+        pgp_inline: recipient.value.pgp_inline
     }
 
     try {

@@ -67,6 +67,7 @@ const updateRecipient = async () => {
 
     try {
         const res = await recipientApi.update(payload)
+        recipient.value.pgp_inline = pgp_inline.value
         error.value = ''
         success.value = res.data.message
     } catch (err) {

@@ -1,5 +1,5 @@
 # build stage
-FROM node:26.14.0-alpine3.24@sha256:0b8e30cad39525bc7475b098af04fae90f37a981945a51bc129288087ec9129f AS build-stage
+FROM node:26.15.1-alpine3.24@sha256:dd6f241b9c59c6b93629e3b597f4581a834bce342b9834a68cd6cb264abe113f AS build-stage
 WORKDIR /app
 # node >= 26 images no longer bundle yarn; install yarn classic (lockfile v1) explicitly
 RUN npm install -g --ignore-scripts yarn@1.22.22

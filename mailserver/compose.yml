@@ -1,6 +1,6 @@
 services:
   mailserver:
-    image: ghcr.io/docker-mailserver/docker-mailserver:17.0.0@sha256:b53507295f768ecaed4a2568a3cf4398cb28ce7a6e5c65f7c2f8be2c8bf56eb8
+    image: ghcr.io/docker-mailserver/docker-mailserver:18.1.2@sha256:97ee2cc59166fed5b1679087148e31b7f99d187aec6bbb3638cd924d0d49eecd
     container_name: mailserver
     hostname: ${DMS_HOSTNAME}
     env_file: mailserver.env
